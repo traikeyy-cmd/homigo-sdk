@@ -302,7 +302,14 @@ class HomiGoResilientNetworkClient extends HomiGoNetworkClient {
             error is HomiGoApiException &&
             error.type == HomiGoApiErrorType.unauthorized;
 
-        if (unauthorized &&
+        // Only reads may be replayed automatically. A timed-out write may
+        // already have been committed on the server; the host must reconcile it.
+        // Check the effective method too, because an interceptor can change it.
+        final canReplay = method == HomiGoHttpMethod.get &&
+            context.method == HomiGoHttpMethod.get;
+
+        if (canReplay &&
+            unauthorized &&
             tokenRefreshCoordinator != null &&
             !refreshAttempted) {
           refreshAttempted = true;
@@ -316,7 +323,7 @@ class HomiGoResilientNetworkClient extends HomiGoNetworkClient {
           }
         }
 
-        if (!retryPolicy.shouldRetry(error, attempt)) {
+        if (!canReplay || !retryPolicy.shouldRetry(error, attempt)) {
           Error.throwWithStackTrace(error, stackTrace);
         }
 
