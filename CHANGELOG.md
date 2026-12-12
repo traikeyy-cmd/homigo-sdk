@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0-dev.2 (development preview)
+
+- Added `HomiGoOrderCard`, `HomiGoServiceCard`, `HomiGoCompactStatus` and `HomiGoOrderTimeline` for host-owned order states and presentation.
+- Added `HomiGoFinancialSummary` and controlled `HomiGoBalanceCard` with optional display masking; no monetary arithmetic or authentication in widgets.
+- Added controlled `HomiGoFilterGroup`, `HomiGoStatePanel` and `HomiGoAttachmentTile` without automatic requests, uploads or retries.
+- Added regression tests for Arabic/RTL, light/dark, large text, hidden balances and independent callbacks.
+- No additional dependencies; existing APIs and application business logic unchanged.
+
 ## 2.0.0-dev.1 (development preview)
 
 - Opt-in `HomiGoAppearance` for compact native Material controls and host-controlled colors.
