@@ -99,7 +99,7 @@ class HomiGoNetworkClient {
 
     if (enableLogs) {
       HomiGoLogger.debug(
-        '${method.name.toUpperCase()} $uri',
+        '${method.name.toUpperCase()} request',
         tag: 'HomiGoNetwork',
       );
     }
@@ -112,7 +112,6 @@ class HomiGoNetworkClient {
       HomiGoLogger.error(
         'Network request timed out',
         tag: 'HomiGoNetwork',
-        error: error,
         stackTrace: stackTrace,
       );
 
@@ -127,7 +126,6 @@ class HomiGoNetworkClient {
       HomiGoLogger.error(
         'Network request failed',
         tag: 'HomiGoNetwork',
-        error: error,
         stackTrace: stackTrace,
       );
 
@@ -139,7 +137,7 @@ class HomiGoNetworkClient {
     }
 
     if (enableLogs) {
-      HomiGoLogger.debug('HTTP ${raw.statusCode} $uri', tag: 'HomiGoNetwork');
+      HomiGoLogger.debug('HTTP ${raw.statusCode}', tag: 'HomiGoNetwork');
     }
 
     if (raw.statusCode < 200 || raw.statusCode >= 300) {
