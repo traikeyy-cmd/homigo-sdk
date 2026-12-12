@@ -122,3 +122,7 @@ export 'src/widgets/composite/homigo_async_action.dart';
 export 'src/widgets/composite/homigo_order_components.dart';
 export 'src/widgets/composite/homigo_financial_components.dart';
 export 'src/widgets/composite/homigo_experience_components.dart';
+
+// Bounded read caching and opt-in attachment policies.
+export 'src/core/cache/homigo_memory_cache.dart';
+export 'src/core/files/homigo_attachment_policy.dart';
