@@ -131,4 +131,32 @@ void main() {
     expect(policy.validate(name: '../invoice.pdf', size: 4), HomiGoAttachmentIssue.invalidName);
     expect(policy.validate(name: 'invoice.PDF', size: 4), isNull);
   });
+
+  test('ambiguous writes return a status-check key rather than retry guidance', () {
+    final error = TimeoutException('private payload');
+    expect(HomiGoErrorMapper.userMessageKey(error), 'homigo_error_timeout');
+    expect(HomiGoErrorMapper.userMessageKey(error, isWrite: true),
+        'homigo_error_check_operation_status');
+    expect(HomiGoErrorMapper.userMessageKey(
+      const HomiGoAttachmentException(HomiGoAttachmentIssue.tooLarge)),
+      'homigo_error_attachment_tooLarge');
+  });
+
+  test('metrics aggregate only allowlisted operations and never change results', () async {
+    final metrics = HomiGoOperationMetrics(operations: {'search'});
+    expect(await metrics.measure('search', () async => 7), 7);
+    await expectLater(metrics.measure<int>('search', () async => throw StateError('failed')),
+        throwsStateError);
+    await metrics.measure('private-name', () async => 2);
+    expect(metrics.snapshot.keys, ['search']);
+    expect(metrics.snapshot['search']?.count, 2);
+    expect(metrics.snapshot['search']?.failures, 1);
+    final gate = Completer<int>();
+    final pending = metrics.measure('search', () => gate.future);
+    metrics.clear();
+    gate.complete(9);
+    expect(await pending, 9);
+    expect(metrics.snapshot, isEmpty);
+  });
+
 }
