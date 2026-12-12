@@ -61,7 +61,7 @@ class HomiGoMemoryCache<K, V> {
     final completer = Completer<V>();
     final future = completer.future;
     _pending[key] = future;
-    unawaited(Future<void>(() async {
+    unawaited(() async {
       try {
         final value = await loader();
         if (identical(_pending[key], future)) {
@@ -81,7 +81,7 @@ class HomiGoMemoryCache<K, V> {
         _active--;
         if (identical(_pending[key], future)) _pending.remove(key);
       }
-    }));
+    }());
     return future;
   }
 
