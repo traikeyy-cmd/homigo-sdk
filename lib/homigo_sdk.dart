@@ -117,3 +117,8 @@ export 'src/widgets/progress/homigo_progress_components.dart';
 export 'src/design_system/theme/homigo_appearance.dart';
 export 'src/widgets/composite/homigo_service_components.dart';
 export 'src/widgets/composite/homigo_async_action.dart';
+
+// Composable marketplace, finance and experience widgets.
+export 'src/widgets/composite/homigo_order_components.dart';
+export 'src/widgets/composite/homigo_financial_components.dart';
+export 'src/widgets/composite/homigo_experience_components.dart';
