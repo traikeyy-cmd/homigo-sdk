@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0-dev.3 (development preview)
+
+- Bounded, instance-scoped read cache with TTL, LRU, in-flight deduplication and invalidation. Clear on account, role or country changes; never use it to authorize financial operations.
+- Resilient network client automatically retries GET requests only. All writes require host reconciliation on ambiguous failure; no automatic token-refresh replay for writes.
+- Network logs no longer include full request URLs or raw transport exceptions.
+- Opt-in attachment validation before reading bytes; size and extension checks are not content scanning or a substitute for backend enforcement.
+- Added regression tests for cache concurrency, expiration and invalidation, safe replay and attachment limits. No new dependencies.
+
 ## 2.0.0-dev.2 (development preview)
 
 - Added `HomiGoOrderCard`, `HomiGoServiceCard`, `HomiGoCompactStatus` and `HomiGoOrderTimeline` for host-owned order states and presentation.
