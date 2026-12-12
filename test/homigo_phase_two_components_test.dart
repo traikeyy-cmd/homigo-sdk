@@ -138,9 +138,17 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('5 km'));
-    await tester.tap(find.text('10 km'));
-    await tester.tap(find.text('7 km'));
+    final selectedChip = find.widgetWithText(ChoiceChip, '5 km');
+    final disabledChip = find.widgetWithText(ChoiceChip, '10 km');
+    final availableChip = find.widgetWithText(ChoiceChip, '7 km');
+
+    expect(tester.widget<ChoiceChip>(selectedChip).selected, isTrue);
+    expect(tester.widget<ChoiceChip>(disabledChip).onSelected, isNull);
+
+    await tester.tap(selectedChip);
+    expect(changes, isEmpty);
+
+    await tester.tap(availableChip);
     expect(changes, [7]);
   });
 
