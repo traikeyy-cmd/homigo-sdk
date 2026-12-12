@@ -1,0 +1,31 @@
+name: SDK v2 development validation
+
+on:
+  push:
+    branches:
+      - feature/homigo-sdk-v2
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - name: Analyze SDK
+        run: flutter analyze lib test
+      - name: Run regression tests
+        if: ${{ success() || failure() }}
+        run: flutter test
+      - name: Verify formatting
+        if: ${{ success() || failure() }}
+        run: dart format --output=none --set-exit-if-changed lib test
