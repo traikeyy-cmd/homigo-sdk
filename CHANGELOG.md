@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0-dev.1 (development preview)
+
+- Opt-in `HomiGoAppearance` for compact native Material controls and host-controlled colors.
+- `HomiGoCompactAction`, `HomiGoPanel`, `HomiGoMetricTile`, `HomiGoVerificationMark` and `HomiGoProviderCard`.
+- `HomiGoAsyncAction` reflects real asynchronous completion, suppresses duplicate taps and forwards errors without retrying.
+- Added widget tests covering light/dark, RTL/LTR, compact sizing and asynchronous actions.
+- Existing public components and application business logic remain unchanged. No new dependencies.
+
 ## 1.1.1
 
 ### Changed
