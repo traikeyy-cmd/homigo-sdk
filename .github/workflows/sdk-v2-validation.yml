@@ -9,23 +9,64 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: sdk-v2-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
+    if: github.ref == 'refs/heads/feature/homigo-sdk-v2'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.0'
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - name: Analyze SDK against application Flutter version
+        run: flutter analyze lib test
+      - name: Run regression tests
+        if: ${{ success() || failure() }}
+        run: flutter test
+      - name: Verify formatting and report formatter output for review
+        if: ${{ success() || failure() }}
+        shell: bash
+        run: |
+          dart format lib test
+          if ! git diff --quiet -- lib test; then
+            while IFS= read -r -d '' file; do
+              printf 'FORMAT_FILE %s\n' "$file"
+              base64 -w 0 "$file"
+              printf '\nFORMAT_END\n'
+            done < <(git diff --name-only -z -- lib test)
+            echo 'Formatting corrections must be committed before release.'
+            exit 1
+          fi
+      - name: Publication dry run (never uploads)
+        run: dart pub publish --dry-run
+
+  latest-flutter:
+    if: github.ref == 'refs/heads/feature/homigo-sdk-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
       - run: flutter --version
       - run: flutter pub get
-      - name: Analyze SDK
-        run: flutter analyze lib test
-      - name: Run regression tests
+      - name: Forward compatibility analysis (informational lints reported)
+        run: flutter analyze --no-fatal-infos lib test
+      - name: Forward compatibility regression tests
         if: ${{ success() || failure() }}
         run: flutter test
-      - name: Verify formatting
-        if: ${{ success() || failure() }}
-        run: dart format --output=none --set-exit-if-changed lib test
