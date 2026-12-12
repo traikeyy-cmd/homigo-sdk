@@ -126,3 +126,4 @@ export 'src/widgets/composite/homigo_experience_components.dart';
 // Bounded read caching and opt-in attachment policies.
 export 'src/core/cache/homigo_memory_cache.dart';
 export 'src/core/files/homigo_attachment_policy.dart';
+export 'src/core/diagnostics/homigo_operation_metrics.dart';
