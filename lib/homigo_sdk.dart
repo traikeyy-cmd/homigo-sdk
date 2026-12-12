@@ -112,3 +112,7 @@ export 'src/widgets/pickers/homigo_pickers.dart';
 
 // Widgets - Progress
 export 'src/widgets/progress/homigo_progress_components.dart';
+
+// Opt-in premium appearance and service marketplace components.
+export 'src/design_system/theme/homigo_appearance.dart';
+export 'src/widgets/composite/homigo_service_components.dart';
