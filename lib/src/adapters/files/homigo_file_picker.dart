@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 
+import '../../core/files/homigo_attachment_policy.dart';
+
 class HomiGoPickedFile {
   final String name;
   final String? path;
@@ -24,6 +26,7 @@ class HomiGoFilePicker {
   Future<HomiGoPickedFile?> pickFile({
     List<String>? allowedExtensions,
     bool withData = false,
+    HomiGoAttachmentPolicy? policy,
   }) async {
     final file = await FilePicker.pickFile(
       type: allowedExtensions == null ? FileType.any : FileType.custom,
@@ -34,12 +37,13 @@ class HomiGoFilePicker {
       return null;
     }
 
-    return _map(file, withData: withData);
+    return _map(file, withData: withData, policy: policy);
   }
 
   Future<List<HomiGoPickedFile>> pickFiles({
     List<String>? allowedExtensions,
     bool withData = false,
+    HomiGoAttachmentPolicy? policy,
   }) async {
     final files = await FilePicker.pickFiles(
       type: allowedExtensions == null ? FileType.any : FileType.custom,
@@ -53,7 +57,7 @@ class HomiGoFilePicker {
     final results = <HomiGoPickedFile>[];
 
     for (final file in files) {
-      results.add(await _map(file, withData: withData));
+      results.add(await _map(file, withData: withData, policy: policy));
     }
 
     return results;
@@ -62,13 +66,19 @@ class HomiGoFilePicker {
   Future<HomiGoPickedFile> _map(
     PlatformFile file, {
     required bool withData,
+    HomiGoAttachmentPolicy? policy,
   }) async {
     final size = await file.length();
+
+    final issue = policy?.validate(name: file.name, size: size);
+    if (issue != null) throw HomiGoAttachmentException(issue);
 
     Uint8List? bytes;
 
     if (withData) {
-      bytes = await file.readAsBytes();
+      bytes = policy == null
+          ? await file.readAsBytes()
+          : await policy.readChecked(name: file.name, size: size, read: file.readAsBytes);
     }
 
     return HomiGoPickedFile(
