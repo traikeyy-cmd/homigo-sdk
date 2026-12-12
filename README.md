@@ -6,7 +6,32 @@ It provides a shared native design system, reusable UI primitives, platform adap
 
 ## Version
 
-Current release: **1.1.1**
+Current published release: **1.1.1**. The SDK v2 development branch is not yet a published release.
+
+## SDK v2 migration preview
+
+The new components are opt-in; the existing public widgets remain available. A host can apply the new compact theme using `HomiGoAppearance.apply(existingTheme)` without replacing its color scheme, fonts, or navigation transitions.
+
+- `HomiGoCompactAction` and `HomiGoAsyncAction`: content-width buttons, padded touch targets, actual asynchronous pending state and duplicate-tap protection.
+- `HomiGoProviderCard`, `HomiGoOrderCard`, `HomiGoServiceCard` and `HomiGoOrderTimeline`: host-controlled presentation, no network or Firestore access.
+- `HomiGoFinancialSummary` and `HomiGoBalanceCard`: display host-provided values; never calculate or authorize payments.
+- `HomiGoMemoryCache`: bounded read cache with TTL and in-flight deduplication. Use separate instances per account/role/country, invalidate after writes and clear on sign-out. Never use it for financial authorization.
+- `HomiGoResilientNetworkClient`: **breaking behavioral change** — automatic replay is limited to GET requests. On an ambiguous write failure, reconcile the operation with the authoritative server before offering a retry.
+- `HomiGoAttachmentPolicy`: optional client-side name, extension and size checks; not content scanning or a substitute for server-side policy.
+- `HomiGoOperationMetrics`: opt-in local aggregate operation timing, without telemetry or user data.
+
+### Compact asynchronous action
+
+```dart
+HomiGoAsyncAction(
+  label: localizedConfirm,
+  pendingLabel: localizedPending,
+  onExecute: executeExistingAction,
+  onError: handleExistingError,
+)
+```
+
+The callback must complete only when the real operation completes. The widget does not introduce a delay or automatically retry. Localized strings and existing business logic remain host-owned.
 
 ## Native Design System
 
