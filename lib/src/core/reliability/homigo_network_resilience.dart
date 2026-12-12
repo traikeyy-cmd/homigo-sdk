@@ -305,7 +305,8 @@ class HomiGoResilientNetworkClient extends HomiGoNetworkClient {
         // Only reads may be replayed automatically. A timed-out write may
         // already have been committed on the server; the host must reconcile it.
         // Check the effective method too, because an interceptor can change it.
-        final canReplay = method == HomiGoHttpMethod.get &&
+        final canReplay =
+            method == HomiGoHttpMethod.get &&
             context.method == HomiGoHttpMethod.get;
 
         if (canReplay &&

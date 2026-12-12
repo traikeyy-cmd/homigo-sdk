@@ -1,6 +1,11 @@
 import 'dart:typed_data';
 
-enum HomiGoAttachmentIssue { empty, tooLarge, unsupportedExtension, invalidName }
+enum HomiGoAttachmentIssue {
+  empty,
+  tooLarge,
+  unsupportedExtension,
+  invalidName,
+}
 
 /// Client-side size and type hints, not a security or malware scanner.
 /// The backend must independently enforce upload policy and verify content.
@@ -12,7 +17,9 @@ class HomiGoAttachmentPolicy {
          allowedExtensions.map((value) => value.toLowerCase()),
        ) {
     if (maxBytes < 1 || this.allowedExtensions.isEmpty) {
-      throw ArgumentError('Positive size limit and allowed extensions required.');
+      throw ArgumentError(
+        'Positive size limit and allowed extensions required.',
+      );
     }
   }
 
@@ -29,7 +36,8 @@ class HomiGoAttachmentPolicy {
     if (size <= 0) return HomiGoAttachmentIssue.empty;
     if (size > maxBytes) return HomiGoAttachmentIssue.tooLarge;
     final dot = name.lastIndexOf('.');
-    if (dot <= 0 || !allowedExtensions.contains(name.substring(dot + 1).toLowerCase())) {
+    if (dot <= 0 ||
+        !allowedExtensions.contains(name.substring(dot + 1).toLowerCase())) {
       return HomiGoAttachmentIssue.unsupportedExtension;
     }
     return null;

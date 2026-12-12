@@ -44,13 +44,19 @@ class HomiGoCompactAction extends StatelessWidget {
     final callback = loading ? null : onPressed;
     final button = switch (kind) {
       HomiGoActionKind.primary => FilledButton(
-        onPressed: callback, style: style, child: child,
+        onPressed: callback,
+        style: style,
+        child: child,
       ),
       HomiGoActionKind.outline => OutlinedButton(
-        onPressed: callback, style: style, child: child,
+        onPressed: callback,
+        style: style,
+        child: child,
       ),
       HomiGoActionKind.text => TextButton(
-        onPressed: callback, style: style, child: child,
+        onPressed: callback,
+        style: style,
+        child: child,
       ),
     };
     return expanded ? SizedBox(width: double.infinity, child: button) : button;
@@ -84,7 +90,9 @@ class HomiGoPanel extends StatelessWidget {
 /// Trust is determined by the host, never by the SDK.
 class HomiGoVerificationMark extends StatelessWidget {
   const HomiGoVerificationMark({
-    super.key, required this.verified, required this.label,
+    super.key,
+    required this.verified,
+    required this.label,
   });
   final bool verified;
   final String label;
@@ -93,8 +101,11 @@ class HomiGoVerificationMark extends StatelessWidget {
   Widget build(BuildContext context) => verified
       ? Tooltip(
           message: label,
-          child: Icon(Icons.verified_rounded,
-            color: HomiGoAppearance.of(context).verificationColor, size: 19),
+          child: Icon(
+            Icons.verified_rounded,
+            color: HomiGoAppearance.of(context).verificationColor,
+            size: 19,
+          ),
         )
       : const SizedBox.shrink();
 }
@@ -120,10 +131,17 @@ class HomiGoMetricTile extends StatelessWidget {
           Icon(data.icon, color: theme.colorScheme.onSurfaceVariant, size: 17),
           const SizedBox(height: 3),
         ],
-        Text(data.value, style: theme.textTheme.titleSmall, textAlign: TextAlign.center),
+        Text(
+          data.value,
+          style: theme.textTheme.titleSmall,
+          textAlign: TextAlign.center,
+        ),
         const SizedBox(height: 2),
-        Text(data.label,
-          style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        Text(
+          data.label,
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
           textAlign: TextAlign.center,
         ),
       ],
@@ -171,22 +189,34 @@ class HomiGoProviderCard extends StatelessWidget {
             children: [
               SizedBox.square(dimension: 48, child: avatar),
               const SizedBox(width: 10),
-              Expanded(child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(children: [
-                    Flexible(child: Text(name, style: theme.textTheme.titleMedium)),
-                    if (verified) ...[
-                      const SizedBox(width: 4),
-                      HomiGoVerificationMark(verified: true, label: verificationLabel),
-                    ],
-                  ]),
-                  Text(identity, style: theme.textTheme.labelSmall?.copyWith(
-                    color: s.onSurfaceVariant,
-                  )),
-                  Text(service, style: theme.textTheme.bodySmall),
-                ],
-              )),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(name, style: theme.textTheme.titleMedium),
+                        ),
+                        if (verified) ...[
+                          const SizedBox(width: 4),
+                          HomiGoVerificationMark(
+                            verified: true,
+                            label: verificationLabel,
+                          ),
+                        ],
+                      ],
+                    ),
+                    Text(
+                      identity,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: s.onSurfaceVariant,
+                      ),
+                    ),
+                    Text(service, style: theme.textTheme.bodySmall),
+                  ],
+                ),
+              ),
             ],
           ),
           if (metrics.isNotEmpty) ...[
@@ -198,38 +228,59 @@ class HomiGoProviderCard extends StatelessWidget {
               ),
               child: Padding(
                 padding: const EdgeInsets.all(8),
-                child: LayoutBuilder(builder: (context, constraints) {
-                  final largeText = MediaQuery.textScalerOf(context).scale(14) > 20;
-                  final columns = (constraints.maxWidth / (largeText ? 130 : 90))
-                      .floor().clamp(1, 3).toInt();
-                  final width = (constraints.maxWidth - (columns - 1) * 6) / columns;
-                  return Wrap(
-                    spacing: 6, runSpacing: 8,
-                    children: [
-                      for (final metric in metrics)
-                        SizedBox(width: width, child: HomiGoMetricTile(data: metric)),
-                    ],
-                  );
-                }),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final largeText =
+                        MediaQuery.textScalerOf(context).scale(14) > 20;
+                    final columns =
+                        (constraints.maxWidth / (largeText ? 130 : 90))
+                            .floor()
+                            .clamp(1, 3)
+                            .toInt();
+                    final width =
+                        (constraints.maxWidth - (columns - 1) * 6) / columns;
+                    return Wrap(
+                      spacing: 6,
+                      runSpacing: 8,
+                      children: [
+                        for (final metric in metrics)
+                          SizedBox(
+                            width: width,
+                            child: HomiGoMetricTile(data: metric),
+                          ),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
           ],
           const SizedBox(height: 10),
-          Row(children: [
-            Expanded(child: Text(priceLabel, style: theme.textTheme.bodySmall)),
-            Flexible(child: Text(price, textAlign: TextAlign.end,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
+          Row(
+            children: [
+              Expanded(
+                child: Text(priceLabel, style: theme.textTheme.bodySmall),
               ),
-            )),
-          ]),
+              Flexible(
+                child: Text(
+                  price,
+                  textAlign: TextAlign.end,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 4),
           Wrap(
             alignment: WrapAlignment.end,
             spacing: 8,
             children: [
               HomiGoCompactAction(
-                label: detailsLabel, kind: HomiGoActionKind.outline, onPressed: onDetails,
+                label: detailsLabel,
+                kind: HomiGoActionKind.outline,
+                onPressed: onDetails,
               ),
               HomiGoCompactAction(label: selectLabel, onPressed: onSelect),
             ],

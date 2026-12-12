@@ -78,7 +78,11 @@ class HomiGoFilePicker {
     if (withData) {
       bytes = policy == null
           ? await file.readAsBytes()
-          : await policy.readChecked(name: file.name, size: size, read: file.readAsBytes);
+          : await policy.readChecked(
+              name: file.name,
+              size: size,
+              read: file.readAsBytes,
+            );
     }
 
     return HomiGoPickedFile(

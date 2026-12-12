@@ -29,7 +29,8 @@ class HomiGoOperationMetrics {
           failures: previous.failures + (success ? 0 : 1),
           totalMicroseconds: previous.totalMicroseconds + elapsed,
           maxMicroseconds: elapsed > previous.maxMicroseconds
-              ? elapsed : previous.maxMicroseconds,
+              ? elapsed
+              : previous.maxMicroseconds,
         );
       }
     }
@@ -43,8 +44,10 @@ class HomiGoOperationMetrics {
 
 class HomiGoOperationSample {
   const HomiGoOperationSample({
-    this.count = 0, this.failures = 0,
-    this.totalMicroseconds = 0, this.maxMicroseconds = 0,
+    this.count = 0,
+    this.failures = 0,
+    this.totalMicroseconds = 0,
+    this.maxMicroseconds = 0,
   });
   final int count, failures, totalMicroseconds, maxMicroseconds;
   double get averageMilliseconds =>

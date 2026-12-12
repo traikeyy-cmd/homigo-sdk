@@ -8,7 +8,9 @@ class HomiGoAppearance extends ThemeExtension<HomiGoAppearance> {
     this.spacing = 12,
     this.buttonHeight = 36,
     this.verificationColor = const Color(0xFF1769D0),
-  }) : assert(radius >= 0), assert(spacing >= 0), assert(buttonHeight >= 32);
+  }) : assert(radius >= 0),
+       assert(spacing >= 0),
+       assert(buttonHeight >= 32);
 
   final double radius, spacing, buttonHeight;
   final Color verificationColor;
@@ -16,8 +18,11 @@ class HomiGoAppearance extends ThemeExtension<HomiGoAppearance> {
   static HomiGoAppearance of(BuildContext context) {
     final theme = Theme.of(context);
     return theme.extension<HomiGoAppearance>() ??
-        HomiGoAppearance(verificationColor: theme.brightness == Brightness.dark
-            ? const Color(0xFF91BEFF) : const Color(0xFF1769D0));
+        HomiGoAppearance(
+          verificationColor: theme.brightness == Brightness.dark
+              ? const Color(0xFF91BEFF)
+              : const Color(0xFF1769D0),
+        );
   }
 
   /// Small visual controls with a padded Material touch target.
@@ -40,10 +45,13 @@ class HomiGoAppearance extends ThemeExtension<HomiGoAppearance> {
   /// color roles, fonts, navigation transitions and button color states.
   static ThemeData apply(ThemeData base, {HomiGoAppearance? appearance}) {
     final s = base.colorScheme;
-    final a = appearance ?? HomiGoAppearance(
-      verificationColor: s.brightness == Brightness.dark
-          ? const Color(0xFF91BEFF) : const Color(0xFF1769D0),
-    );
+    final a =
+        appearance ??
+        HomiGoAppearance(
+          verificationColor: s.brightness == Brightness.dark
+              ? const Color(0xFF91BEFF)
+              : const Color(0xFF1769D0),
+        );
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(a.radius),
     );
@@ -60,23 +68,40 @@ class HomiGoAppearance extends ThemeExtension<HomiGoAppearance> {
         a,
       ],
       cardTheme: base.cardTheme.copyWith(
-        color: s.surface, surfaceTintColor: Colors.transparent, elevation: 0,
+        color: s.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
         shape: shape.copyWith(side: BorderSide(color: s.outlineVariant)),
       ),
-      filledButtonTheme: FilledButtonThemeData(style: style(base.filledButtonTheme.style)),
-      elevatedButtonTheme: ElevatedButtonThemeData(style: style(base.elevatedButtonTheme.style)),
-      outlinedButtonTheme: OutlinedButtonThemeData(style: style(base.outlinedButtonTheme.style)),
-      textButtonTheme: TextButtonThemeData(style: style(base.textButtonTheme.style)),
+      filledButtonTheme: FilledButtonThemeData(
+        style: style(base.filledButtonTheme.style),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: style(base.elevatedButtonTheme.style),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: style(base.outlinedButtonTheme.style),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: style(base.textButtonTheme.style),
+      ),
       chipTheme: base.chipTheme.copyWith(
-        shape: const StadiumBorder(), elevation: 0,
+        shape: const StadiumBorder(),
+        elevation: 0,
         padding: const EdgeInsets.symmetric(horizontal: 4),
       ),
       inputDecorationTheme: base.inputDecorationTheme.copyWith(
-        filled: true, fillColor: s.surfaceContainerLow,
-        border: border, enabledBorder: border,
-        focusedBorder: border.copyWith(borderSide: BorderSide(color: s.primary, width: 2)),
+        filled: true,
+        fillColor: s.surfaceContainerLow,
+        border: border,
+        enabledBorder: border,
+        focusedBorder: border.copyWith(
+          borderSide: BorderSide(color: s.primary, width: 2),
+        ),
         errorBorder: border.copyWith(borderSide: BorderSide(color: s.error)),
-        focusedErrorBorder: border.copyWith(borderSide: BorderSide(color: s.error, width: 2)),
+        focusedErrorBorder: border.copyWith(
+          borderSide: BorderSide(color: s.error, width: 2),
+        ),
       ),
       dialogTheme: base.dialogTheme.copyWith(shape: shape, elevation: 0),
       bottomSheetTheme: base.bottomSheetTheme.copyWith(
@@ -90,7 +115,10 @@ class HomiGoAppearance extends ThemeExtension<HomiGoAppearance> {
 
   @override
   HomiGoAppearance copyWith({
-    double? radius, double? spacing, double? buttonHeight, Color? verificationColor,
+    double? radius,
+    double? spacing,
+    double? buttonHeight,
+    Color? verificationColor,
   }) => HomiGoAppearance(
     radius: radius ?? this.radius,
     spacing: spacing ?? this.spacing,
@@ -107,7 +135,11 @@ class HomiGoAppearance extends ThemeExtension<HomiGoAppearance> {
       radius: mix(radius, other.radius),
       spacing: mix(spacing, other.spacing),
       buttonHeight: mix(buttonHeight, other.buttonHeight),
-      verificationColor: Color.lerp(verificationColor, other.verificationColor, f)!,
+      verificationColor: Color.lerp(
+        verificationColor,
+        other.verificationColor,
+        f,
+      )!,
     );
   }
 }

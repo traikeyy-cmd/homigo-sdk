@@ -30,15 +30,23 @@ class HomiGoMemoryCache<K, V> {
   }
 
   ({int hits, int misses, int joined, int evictions, int entries, int active})
-      get stats => (
-        hits: _hits, misses: _misses, joined: _joined,
-        evictions: _evictions, entries: _entries.length, active: _active,
-      );
+  get stats => (
+    hits: _hits,
+    misses: _misses,
+    joined: _joined,
+    evictions: _evictions,
+    entries: _entries.length,
+    active: _active,
+  );
 
   /// Concurrent reads for the same key share a single in-flight future.
   /// A refresh bypasses a cached value but still joins an active load.
   /// Failed and invalidated loads never populate the cache.
-  Future<V> getOrLoad(K key, Future<V> Function() loader, {bool refresh = false}) {
+  Future<V> getOrLoad(
+    K key,
+    Future<V> Function() loader, {
+    bool refresh = false,
+  }) {
     final entry = _entries.remove(key);
     if (entry != null && _elapsed() < entry.expiresAt) {
       _entries[key] = entry;

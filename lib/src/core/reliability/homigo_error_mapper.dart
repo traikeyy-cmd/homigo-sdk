@@ -74,7 +74,14 @@ abstract final class HomiGoErrorMapper {
   /// not infer that the operation failed or offer blind automatic retries.
   static String userMessageKey(Object error, {bool isWrite = false}) {
     final failure = map(error);
-    if (isWrite && const {'network', 'timeout', 'server', 'cancelled', 'unknown'}.contains(failure.code)) {
+    if (isWrite &&
+        const {
+          'network',
+          'timeout',
+          'server',
+          'cancelled',
+          'unknown',
+        }.contains(failure.code)) {
       return 'homigo_error_check_operation_status';
     }
     return 'homigo_error_${failure.code}';
