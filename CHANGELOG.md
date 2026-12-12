@@ -1,28 +1,55 @@
+
 # Changelog
 
-## 2.0.0-dev.3 (development preview)
+## 2.0.0
 
-- Bounded, instance-scoped read cache with TTL, LRU, in-flight deduplication and invalidation. Clear on account, role or country changes; never use it to authorize financial operations.
-- Resilient network client automatically retries GET requests only. All writes require host reconciliation on ambiguous failure; no automatic token-refresh replay for writes.
-- Network logs no longer include full request URLs or raw transport exceptions.
-- Opt-in attachment validation before reading bytes; size and extension checks are not content scanning or a substitute for backend enforcement.
-- Added regression tests for cache concurrency, expiration and invalidation, safe replay and attachment limits. No new dependencies.
+### Added — Design System and UI
 
-## 2.0.0-dev.2 (development preview)
-
+- Added opt-in `HomiGoAppearance` for compact native Material controls and host-controlled colors.
+- Added `HomiGoCompactAction`, `HomiGoPanel`, `HomiGoMetricTile`, `HomiGoVerificationMark` and `HomiGoProviderCard`.
+- Added `HomiGoAsyncAction` to reflect real asynchronous completion, suppress duplicate taps and forward errors without automatic retries.
 - Added `HomiGoOrderCard`, `HomiGoServiceCard`, `HomiGoCompactStatus` and `HomiGoOrderTimeline` for host-owned order states and presentation.
-- Added `HomiGoFinancialSummary` and controlled `HomiGoBalanceCard` with optional display masking; no monetary arithmetic or authentication in widgets.
-- Added controlled `HomiGoFilterGroup`, `HomiGoStatePanel` and `HomiGoAttachmentTile` without automatic requests, uploads or retries.
-- Added regression tests for Arabic/RTL, light/dark, large text, hidden balances and independent callbacks.
-- No additional dependencies; existing APIs and application business logic unchanged.
+- Added `HomiGoFinancialSummary` and controlled `HomiGoBalanceCard` with optional balance masking.
+- Added controlled `HomiGoFilterGroup`, `HomiGoStatePanel` and `HomiGoAttachmentTile`.
+- Introduced compact, lightweight UI components with native interactions and support for host-controlled themes.
+- Added support for responsive layouts, RTL/LTR, light/dark themes and large text.
 
-## 2.0.0-dev.1 (development preview)
+### Added — Performance and Core Infrastructure
 
-- Opt-in `HomiGoAppearance` for compact native Material controls and host-controlled colors.
-- `HomiGoCompactAction`, `HomiGoPanel`, `HomiGoMetricTile`, `HomiGoVerificationMark` and `HomiGoProviderCard`.
-- `HomiGoAsyncAction` reflects real asynchronous completion, suppresses duplicate taps and forwards errors without retrying.
-- Added widget tests covering light/dark, RTL/LTR, compact sizing and asynchronous actions.
-- Existing public components and application business logic remain unchanged. No new dependencies.
+- Added `HomiGoMemoryCache` with bounded capacity, TTL, LRU eviction, in-flight request deduplication and invalidation.
+- Added `HomiGoOperationMetrics` for local aggregate operation timing and failure tracking without external telemetry.
+- Added `HomiGoAttachmentPolicy` for optional attachment name, extension and size validation before reading file bytes.
+- Added stable localization keys for user-facing errors and ambiguous write failures.
+- Cache instances must be cleared when account, role or country changes.
+- Cached data must never be used to authorize financial operations.
+
+### Changed — Networking and Reliability
+
+- Improved network logging privacy by removing full request URLs and raw transport exceptions from logs.
+- Improved error handling for sensitive and ambiguous write operations.
+- Attachment validation remains optional and does not replace backend enforcement or content scanning.
+
+### Breaking Changes
+
+- `HomiGoResilientNetworkClient` now automatically retries GET requests only.
+- Write operations are no longer automatically retried or replayed after token refresh.
+- Applications must reconcile ambiguous write failures with the authoritative server before allowing another attempt.
+
+### Testing and Quality
+
+- Added regression tests for compact components, asynchronous actions, responsive layouts, RTL/LTR, light/dark themes and large text.
+- Added tests for hidden balances, independent callbacks and controlled filters.
+- Added tests for cache concurrency, expiration, invalidation, safe network replay, attachment limits and operation metrics.
+- Corrected code formatting and static analysis issues.
+- All 69 Core SDK regression tests passed.
+
+### Compatibility
+
+- Existing public UI components remain available.
+- New appearance settings and composite components are opt-in.
+- Application navigation, business logic, payment calculations and authorization remain host-owned.
+- Financial widgets display host-provided values without performing monetary arithmetic or authentication.
+- No additional package dependencies.
 
 ## 1.1.1
 
