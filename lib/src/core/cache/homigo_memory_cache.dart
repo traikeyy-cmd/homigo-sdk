@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:collection';
 
 /// Instance-scoped, bounded TTL/LRU cache for read-only snapshots.
 /// Use a separate instance per account/tenant and clear it at sign-out.
@@ -20,7 +19,7 @@ class HomiGoMemoryCache<K, V> {
   final int maxEntries;
   final int maxConcurrentLoads;
   final Duration Function() _elapsed;
-  final _entries = LinkedHashMap<K, _CacheEntry<V>>();
+  final _entries = <K, _CacheEntry<V>>{};
   final _pending = <K, Future<V>>{};
   int _active = 0;
   int _hits = 0, _misses = 0, _joined = 0, _evictions = 0;
